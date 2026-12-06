@@ -17,16 +17,6 @@ AP theo lớp của detector (tập val 1,200 ảnh):
 | mouse | 0.805 | 0.547 |
 | toy_car | 0.809 | 0.539 |
 
-## Điểm nhấn kỹ thuật
-
-- **Detector siêu nhỏ có kiểm soát**: `select_model` ≤ 200k parameters.
-- **Head ở stride 4** nối với đường P3 để bắt vật nhỏ ở ảnh 320×240.
-- **Chia train/val phân tầng** theo lớp của từng ảnh (ảnh nhiều lớp), kết quả val chiếm 19.6–20.4% box ở mọi lớp.
-- **Kiểm tra dữ liệu tự động**: phát hiện sai số cột, class_id ngoài khoảng, box tràn ảnh, nhãn rỗng, thiếu ảnh/nhãn.
-- **Suy luận đúng luật cuộc thi**: 1 model, 1 lần suy luận, không TTA/ensemble, `conf=0.001`, tối đa 100 box/ảnh.
-- **Bộ kiểm tra submission** (`validate`): cấu trúc file, nhãn intent hợp lệ, JSON, class_id/score/bbox, bbox nằm trong kích thước thật của từng ảnh.
-- Cấu hình qua YAML, CLI một điểm vào, có unit test, tách rõ từng bước nên chạy lại độc lập được.
-
 ## Cấu trúc thư mục
 
 ```
