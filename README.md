@@ -1,11 +1,11 @@
-# Edge AI Challenge 2026 
+# Edge AI Challenge 2026
 
-| Nhiệm vụ | Mô hình | Ràng buộc | Kết quả (tập val) |
-|---|---|---|---|
-| **Detection** – 7 loại đồ vật| Tiny YOLOv8 thiết kế, train từ đầu, head stride 4 | ≤ 200k tham số, ≤ 100 box/ảnh | **195,943 tham số**, AP50 ≈ 0.89 / AP50-95 ≈ 0.64 (trung bình 7 lớp) |
-| **Intent** – 5 loại ý định câu hỏi tiếng Việt| TextCNN (kernel 2/3/4) | TextCNN | **35,845 tham số**, accuracy 100% (baseline TF-IDF + LR: 95.9%) |
+| Thành phần | Mô hình | Ràng buộc | Kết quả |
+|:---:|:---:|:---:|:---:|
+| **Detection mAP50**<br><small><em>7 loại đồ vật</em></small> | Tiny YOLOv8 | ≤ 200K parameters | **195,943 parameters**<br>AP50 ≈ 0.89<br>AP50-95 ≈ 0.64 |
+| **Intent TextCNN**<br><small><em>5 loại ý định câu hỏi tiếng Việt</em></small> | TextCNN<br><small><em>(Kernel 2/3/4)</em></small> | TextCNN lượng tử hóa INT8| **35,845 parameters**<br>Accuracy: 100% |
 
-AP theo lớp của detector (tập val 1,200 ảnh):
+**mAP50**, **mAP50-95** theo lớp của detector:
 
 | Lớp | AP50 | AP50-95 |
 |---|---|---|
