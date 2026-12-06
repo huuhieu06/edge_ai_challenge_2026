@@ -2,8 +2,8 @@
 
 | Nhiệm vụ | Mô hình | Ràng buộc | Kết quả (tập val) |
 |---|---|---|---|
-| **Detection** – 7 loại đồ vật (bottle, cup, phone, book, mouse, box, toy_car) | Tiny YOLOv8 thiết kế, train từ đầu, head stride 4 | ≤ 200k tham số, ≤ 100 box/ảnh | **195,943 tham số**, AP50 ≈ 0.89 / AP50-95 ≈ 0.64 (trung bình 7 lớp) |
-| **Intent** – 5 loại ý định câu hỏi tiếng Việt không dấu (COUNT, EXIST, LIST, LOCATION, OUT_OF_SCOPE) | TextCNN (kernel 2/3/4) | TextCNN | **35,845 tham số**, accuracy 100% (baseline TF-IDF + LR: 95.9%) |
+| **Detection** – 7 loại đồ vật| Tiny YOLOv8 thiết kế, train từ đầu, head stride 4 | ≤ 200k tham số, ≤ 100 box/ảnh | **195,943 tham số**, AP50 ≈ 0.89 / AP50-95 ≈ 0.64 (trung bình 7 lớp) |
+| **Intent** – 5 loại ý định câu hỏi tiếng Việt| TextCNN (kernel 2/3/4) | TextCNN | **35,845 tham số**, accuracy 100% (baseline TF-IDF + LR: 95.9%) |
 
 AP theo lớp của detector (tập val 1,200 ảnh):
 
