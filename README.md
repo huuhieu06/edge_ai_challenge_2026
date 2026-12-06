@@ -19,9 +19,9 @@ AP theo lớp của detector (tập val 1,200 ảnh):
 
 ## Điểm nhấn kỹ thuật
 
-- **Detector siêu nhỏ có kiểm soát ngân sách**: `select_model` thử các cấu hình từ lớn đến nhỏ và chọn cấu hình đầu tiên ≤ 200k tham số; sau khi train còn kiểm tra lại checkpoint.
-- **Head ở stride 4 (P2)** nối với đường P3 để bắt vật nhỏ ở ảnh 320×240, thay vì head đa tỉ lệ nặng.
-- **Chia train/val phân tầng** theo lớp hiếm nhất của từng ảnh (ảnh nhiều lớp), kết quả val chiếm 19.6–20.4% box ở mọi lớp.
+- **Detector siêu nhỏ có kiểm soát**: `select_model` ≤ 200k parameters.
+- **Head ở stride 4** nối với đường P3 để bắt vật nhỏ ở ảnh 320×240.
+- **Chia train/val phân tầng** theo lớp của từng ảnh (ảnh nhiều lớp), kết quả val chiếm 19.6–20.4% box ở mọi lớp.
 - **Kiểm tra dữ liệu tự động**: phát hiện sai số cột, class_id ngoài khoảng, box tràn ảnh, nhãn rỗng, thiếu ảnh/nhãn.
 - **Suy luận đúng luật cuộc thi**: 1 model, 1 lần suy luận, không TTA/ensemble, `conf=0.001`, tối đa 100 box/ảnh.
 - **Bộ kiểm tra submission** (`validate`): cấu trúc file, nhãn intent hợp lệ, JSON, class_id/score/bbox, bbox nằm trong kích thước thật của từng ảnh.
@@ -67,7 +67,7 @@ pip install -r requirements.txt
 
 ## Cách chạy
 
-Mặc định, project đọc dữ liệu từ `data/` (có thể đổi bằng `paths.data_root` trong `configs/default.yaml`). Cấu trúc cần có:
+Project đọc dữ liệu từ `data/` (có thể đổi bằng `paths.data_root` trong `configs/default.yaml`). Cấu trúc data cần có:
 
 ```
 data/
@@ -123,9 +123,3 @@ submission.csv  file nộp bài
 ```bash
 pytest -q
 ```
-
-## Ghi chú
-
-- Detector khởi tạo từ YAML, **không** dùng trọng số pretrained (`pretrained=False`).
-- Bản gốc (notebook) chạy trên Kaggle/Colab; project này bỏ phụ thuộc `google.colab`, `/kaggle/working`, `!pip` và dùng đường dẫn cấu hình được. Ảnh được symlink (tự chuyển sang copy nếu hệ điều hành không cho symlink).
-- Bước export TFLite INT8 trong notebook gốc đang bị comment; ở đây được tách thành lệnh tuỳ chọn.
