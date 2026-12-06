@@ -1,4 +1,4 @@
-# Edge AI Challenge 2026 – Qualifier
+# Edge AI Challenge 2026 
 
 | Nhiệm vụ | Mô hình | Ràng buộc | Kết quả (tập val) |
 |---|---|---|---|
