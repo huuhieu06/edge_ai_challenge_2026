@@ -1,0 +1,57 @@
+paths:
+  data_root: data           # thư mục chứa train/, test/, intent_*.csv, classes.txt
+  output_dir: outputs       # nơi ghi dataset YOLO, checkpoint, metrics, submission
+
+seed: 42
+
+detection:
+  imgsz: 320
+  max_det: 100              # luật cuộc thi: tối đa 100 box / ảnh
+  max_params: 200000        # luật cuộc thi: <= 200k tham số
+  max_model_bytes: 1572864  # 1.5 MB cho bản TFLite INT8
+  val_size: 0.2
+  conf_thres: 0.001         # giữ cả box điểm thấp để tối ưu mAP
+  iou_thres: 0.6
+  run_name: tiny_edgeai
+  # Thử từ cấu hình lớn đến nhỏ, lấy cái đầu tiên thoả ngân sách tham số
+  candidates:
+    - {c1: 16, c2: 32, c3: 48, c4: 64, h8: 48, h4: 32}
+    - {c1: 16, c2: 32, c3: 48, c4: 56, h8: 48, h4: 32}
+    - {c1: 16, c2: 32, c3: 40, c4: 56, h8: 40, h4: 32}
+    - {c1: 16, c2: 32, c3: 40, c4: 48, h8: 40, h4: 32}
+    - {c1: 16, c2: 24, c3: 40, c4: 48, h8: 32, h4: 24}
+  # Tham số truyền thẳng vào ultralytics `model.train(...)` (gộp với mặc định trong code)
+  train_args:
+    epochs: 200
+    batch: 32
+    patience: 60
+    optimizer: AdamW
+    lr0: 0.002
+    lrf: 0.01
+    weight_decay: 0.0005
+    warmup_epochs: 5
+    cos_lr: true
+    mosaic: 1.0
+    close_mosaic: 20
+    scale: 0.4
+    translate: 0.1
+    degrees: 3.0
+    fliplr: 0.5
+    flipud: 0.0
+    hsv_h: 0.015
+    hsv_s: 0.5
+    hsv_v: 0.3
+    mixup: 0.0
+    workers: 2
+
+intent:
+  val_size: 0.2
+  kernel_sizes: [2, 3, 4]
+  emb_dim: 64
+  num_filters: 32
+  dropout: 0.5
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 20
